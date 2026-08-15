@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validador de Contraseña</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .mensaje {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .correcto {
+      color: green;
+    }
+    .incorrecto {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Validador de Contraseña</h2>
+
+  <div class="form-group">
+    <label for="passwordInput">Ingrese su contraseña:</label><br><br>
+    <input type="password" id="passwordInput" placeholder="Contraseña">
+  </div>
+
+  <button onclick="validarContrasena()">Validar</button>
+
+  <div id="mensajeResultado" class="mensaje"></div>
+
+  <script>
+    const CONTRASENA_CORRECTA = "1314jesus";
+
+    function validarContrasena() {
+      const input = document.getElementById("passwordInput").value;
+      const mensaje = document.getElementById("mensajeResultado");
+
+      if (input === CONTRASENA_CORRECTA) {
+        mensaje.textContent = "¡Contraseña correcta!";
+        mensaje.className = "mensaje correcto";
+      } else {
+        mensaje.textContent = "Contraseña incorrecta. Intente de nuevo.";
+        mensaje.className = "mensaje incorrecto";
+      }
+    }
+  </script>
+
+</body>
+</html>
